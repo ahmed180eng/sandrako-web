@@ -13,7 +13,7 @@
 <main class="wrap">
 <section id="login" class="panel login">
 <h2>دخول المدير</h2><p class="muted">سجّل الدخول بحساب المدير المعتمد لإدارة بيانات سندركو.</p>
-<form id="login-form"><label class="field">البريد الإلكتروني<input id="email" type="email" value="sandrakoeg@gmail.com" autocomplete="username" required></label><label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">تسجيل الدخول</button></form><p id="login-error" class="error" role="alert"></p>
+<form id="login-form"><label class="field">البريد الإلكتروني<input id="email" type="email" value="sandrakoeg@gmail.com" autocomplete="username" required></label><label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">تسجيل الدخول</button> <button class="btn secondary" id="forgot" type="button">نسيت كلمة المرور؟</button></form><p id="login-error" class="error" role="alert"></p><section id="recovery" class="hidden"><h2>تعيين كلمة مرور جديدة</h2><form id="recovery-form"><label class="field">كلمة المرور الجديدة<input id="new-password" type="password" minlength="8" autocomplete="new-password" required></label><label class="field">تأكيد كلمة المرور<input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn" type="submit">حفظ كلمة المرور</button></form><p id="recovery-error" class="error" role="alert"></p></section>
 </section>
 <section id="dashboard" class="hidden">
 <div class="panel bar"><div><h2>أهلاً بيك في إدارة SANDRAKO</h2><div class="muted" id="who"></div></div><button id="logout" class="btn secondary">تسجيل الخروج</button></div>
@@ -32,7 +32,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://dbdsymbvplrvdvyaouoo.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ckhwk5VfPAatKlFflcVYCg_1cHA82h9';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\nlet recoveryMode=false;\nfunction showRecovery(){recoveryMode=true;$('login-form').classList.add('hidden');$('recovery').classList.remove('hidden');$('login-error').textContent='';$('recovery-error').textContent='اكتب كلمة مرور جديدة لا تقل عن 8 أحرف.';}
 function showDashboard(user){$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent=user.email||''}
 function showLogin(){$('dashboard').classList.add('hidden');$('login').classList.remove('hidden')}
 async function loadData(){
