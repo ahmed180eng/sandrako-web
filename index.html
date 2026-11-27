@@ -17,6 +17,7 @@
     <nav aria-label="القائمة الرئيسية">
       <a href="#about">عن سندركو</a>
       <a href="#services">خدماتنا</a>
+      <a href="#quote">طلب عرض سعر</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
     <a class="header-cta" href="https://wa.me/201016250315">اطلب استشارة</a>
@@ -55,6 +56,32 @@
         <article class="service-card"><span>02</span><h3>التفصيل حسب المقاس</h3><p>تفصيل الستائر وفق المقاسات والتصميم المتفق عليه.</p></article>
         <article class="service-card"><span>03</span><h3>التركيب</h3><p>إمكانية طلب خدمة التركيب حسب احتياجك.</p></article>
       </div>
+    </section>
+
+    <section class="quote section" id="quote">
+      <div class="section-heading">
+        <div><span class="eyebrow dark">طلب عرض سعر</span><h2>ابعتلنا مقاساتك</h2></div>
+        <span class="section-number">04 — SANDRAKO</span>
+      </div>
+      <p class="quote-intro">املأ البيانات المتاحة، وهنراجع معاك نوع القماش والتفاصيل قبل تأكيد السعر النهائي.</p>
+      <form id="quote-form" class="quote-form">
+        <label>الاسم<input name="customer" autocomplete="name" required placeholder="اسمك"></label>
+        <label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx"></label>
+        <label>نوع الغرفة<input name="room" placeholder="مثال: ريسبشن أو غرفة نوم"></label>
+        <label>نوع الستارة
+          <select name="style">
+            <option value="محتاج مساعدة في الاختيار">محتاج مساعدة في الاختيار</option>
+            <option value="لم أحدد النوع بعد">لم أحدد النوع بعد</option>
+          </select>
+        </label>
+        <label>العرض بالسنتيمتر<input name="width" type="number" min="1" step="0.1" inputmode="decimal" placeholder="مثال: 300"></label>
+        <label>الارتفاع بالسنتيمتر<input name="height" type="number" min="1" step="0.1" inputmode="decimal" placeholder="مثال: 260"></label>
+        <label>عدد الشبابيك / الوحدات<input name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required></label>
+        <label class="check-label"><input name="installation" type="checkbox"> محتاج خدمة تركيب</label>
+        <label class="full-field">تفاصيل إضافية<textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل أو ملاحظات"></textarea></label>
+        <p class="quote-note full-field">تنبيه: النموذج لا يصدر سعرًا تلقائيًا؛ السعر واستهلاك القماش يتحددان بعد مراجعة الخامة والموديل وقواعد القص.</p>
+        <button class="button quote-submit full-field" type="submit">إرسال الطلب عبر واتساب</button>
+      </form>
     </section>
 
     <section class="contact section" id="contact">
