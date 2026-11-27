@@ -11,4 +11,4 @@ In Cloudflare Pages, connect this repository:
 - Build output directory: `/`
 
 ## Notes
-This is the initial public-facing landing page only. It does not yet include the curtain measurement/pricing calculator, admin dashboard, customer/order database, or authentication. Those require confirmed cutting and pricing rules and secure backend integration.
+The public site includes a measurement/quote request form that prepares a WhatsApp message. It intentionally does not calculate fabric consumption or final prices until the business confirms the cutting and pricing rules. The database schema exists separately, but the admin dashboard, secure authenticated data workflows, and automatic order storage are not yet implemented.
