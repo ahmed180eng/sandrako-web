@@ -64,6 +64,22 @@ $('login-form').addEventListener('submit',async e=>{
  if(error){$('login-error').textContent='تعذر تسجيل الدخول. راجع البريد وكلمة المرور.';return}
  await acceptSession(data.session);
 });
+$('forgot').addEventListener('click',async()=>{
+ const email=$('email').value.trim();if(!email){$('login-error').textContent='اكتب البريد الإلكتروني أولاً.';return}
+ $('login-error').textContent='جارٍ إرسال رابط الاستعادة…';
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/admin.html'});
+ $('login-error').textContent=error?'تعذر إرسال الرابط. راجع إعدادات البريد وRedirect URLs في Supabase.':'لو البريد مسجل وإعدادات البريد سليمة، هيوصلك رابط استعادة. افحص الوارد والرسائل غير المرغوب فيها.';
+});
+$('recovery-form').addEventListener('submit',async e=>{
+ e.preventDefault();$('recovery-error').textContent='';
+ const p=$('new-password').value;
+ if(p!==$('confirm-password').value){$('recovery-error').textContent='كلمتا المرور غير متطابقتين.';return}
+ const {error}=await supabase.auth.updateUser({password:p});
+ if(error){$('recovery-error').textContent='لم يتم تغيير كلمة المرور: '+error.message;return}
+ await supabase.auth.signOut();$('recovery').classList.add('hidden');$('login-form').classList.remove('hidden');$('password').value='';
+ $('login-error').textContent='تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
+});
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){$('login-form').classList.add('hidden');$('recovery').classList.remove('hidden');$('recovery-error').textContent='اكتب كلمة مرور جديدة لا تقل عن 8 أحرف.';}});
 $('logout').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin()});
 const {data:{session}}=await supabase.auth.getSession();await acceptSession(session);
 </script>
